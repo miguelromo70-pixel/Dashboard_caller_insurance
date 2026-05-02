@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-surface-light-2 text-neutral-900 dark:bg-surface-dark dark:text-neutral-100;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+  }
+
+  ::selection {
+    @apply bg-brand-600/30 text-current;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-300/60 dark:bg-neutral-700/60 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neutral-400 dark:bg-neutral-600;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-neutral-200/80 bg-white shadow-soft-light
+           dark:border-neutral-800/80 dark:bg-surface-dark-3 dark:shadow-soft-dark;
+  }
+
+  .card-glow {
+    @apply relative overflow-hidden;
+  }
+
+  .card-glow::before {
+    content: '';
+    @apply pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500;
+    background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 0%), rgba(220, 38, 38, 0.08), transparent 40%);
+  }
+
+  .dark .card-glow::before {
+    background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 0%), rgba(239, 68, 68, 0.12), transparent 40%);
+  }
+
+  .card-glow:hover::before {
+    @apply opacity-100;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium
+           text-neutral-600 transition-colors
+           hover:bg-neutral-100 hover:text-neutral-900
+           dark:text-neutral-400 dark:hover:bg-neutral-800/60 dark:hover:text-neutral-100;
+  }
+
+  .nav-item-active {
+    @apply bg-brand-600 text-white hover:bg-brand-600 hover:text-white
+           dark:bg-brand-600 dark:text-white dark:hover:bg-brand-600;
+  }
+
+  .input {
+    @apply rounded-xl border border-neutral-200 bg-white px-3.5 py-2 text-sm
+           outline-none transition placeholder:text-neutral-400
+           focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20
+           dark:border-neutral-800 dark:bg-neutral-900 dark:placeholder:text-neutral-500;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm
+           font-medium transition disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700 active:scale-[0.98]
+           shadow-[0_6px_20px_-6px_rgba(220,38,38,0.6)];
+  }
+
+  .btn-ghost {
+    @apply btn text-neutral-700 hover:bg-neutral-100
+           dark:text-neutral-300 dark:hover:bg-neutral-800/60;
+  }
+
+  .btn-outline {
+    @apply btn border border-neutral-200 bg-white text-neutral-800 hover:bg-neutral-50
+           dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800/50;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+}
+
+/* Subtle gradient backdrop for the app shell */
+.app-bg {
+  background-image: radial-gradient(
+      1200px circle at 0% 0%,
+      rgba(220, 38, 38, 0.06),
+      transparent 40%
+    ),
+    radial-gradient(800px circle at 100% 100%, rgba(220, 38, 38, 0.04), transparent 40%);
+}
+
+.dark .app-bg {
+  background-image: radial-gradient(
+      1200px circle at 0% 0%,
+      rgba(239, 68, 68, 0.07),
+      transparent 40%
+    ),
+    radial-gradient(800px circle at 100% 100%, rgba(239, 68, 68, 0.05), transparent 40%);
+}

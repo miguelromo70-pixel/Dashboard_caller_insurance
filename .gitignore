@@ -9,3 +9,8 @@ dist-ssr
 !.vscode/extensions.json
 .idea
 *.log
+
+# TypeScript build artifacts
+*.tsbuildinfo
+vite.config.d.ts
+vite.config.js

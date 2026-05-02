@@ -112,7 +112,8 @@ export default function Reports() {
             {t('reports.attribution.subtitle')}
           </p>
         </div>
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[760px] text-sm">
           <thead className="border-b border-neutral-200/60 bg-neutral-50/60 text-left text-[11px] uppercase tracking-wide text-neutral-500 dark:border-neutral-800/60 dark:bg-neutral-900/40 dark:text-neutral-400">
             <tr>
               <th className="px-5 py-3 font-medium">{t('reports.col.source')}</th>
@@ -154,6 +155,7 @@ export default function Reports() {
             })}
           </tbody>
         </table>
+        </div>
       </Card>
     </>
   );

@@ -88,7 +88,8 @@ export default function Calls() {
       </div>
 
       <Card className="overflow-hidden p-0">
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[820px] text-sm">
           <thead className="border-b border-neutral-200/60 bg-neutral-50/60 text-left text-[11px] uppercase tracking-wide text-neutral-500 dark:border-neutral-800/60 dark:bg-neutral-900/40 dark:text-neutral-400">
             <tr>
               <th className="px-5 py-3 font-medium">{t('calls.col.lead')}</th>
@@ -155,6 +156,7 @@ export default function Calls() {
             ))}
           </tbody>
         </table>
+        </div>
       </Card>
     </>
   );

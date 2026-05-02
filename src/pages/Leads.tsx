@@ -11,7 +11,10 @@ export default function Leads() {
   const { t } = useI18n();
   const [filter, setFilter] = useState<'ALL' | LeadStatus>('ALL');
   const [query, setQuery] = useState('');
-  const [selected, setSelected] = useState<Lead | null>(LEADS[0]);
+  const [selected, setSelected] = useState<Lead | null>(() => {
+    if (typeof window === 'undefined') return null;
+    return window.matchMedia('(min-width: 1280px)').matches ? LEADS[0] : null;
+  });
 
   const FILTERS: ({ key: 'ALL' | LeadStatus; label: string; color: string })[] = [
     { key: 'ALL', label: t('common.all'), color: 'bg-neutral-200 dark:bg-neutral-800' },

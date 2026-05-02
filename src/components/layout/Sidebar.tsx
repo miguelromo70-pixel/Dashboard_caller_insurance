@@ -1,31 +1,12 @@
 import { NavLink } from 'react-router-dom';
-import {
-  LayoutDashboard,
-  Users,
-  PhoneCall,
-  MessageSquare,
-  Megaphone,
-  Calendar,
-  BarChart3,
-  Settings as SettingsIcon,
-  Sparkles,
-} from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
+import { NAV_ITEMS } from '@/lib/nav';
 
 export default function Sidebar() {
   const { t } = useI18n();
-  const NAV = [
-    { to: '/', label: t('nav.overview'), icon: LayoutDashboard },
-    { to: '/leads', label: t('nav.leads'), icon: Users },
-    { to: '/llamadas', label: t('nav.calls'), icon: PhoneCall },
-    { to: '/mensajes', label: t('nav.messages'), icon: MessageSquare },
-    { to: '/campanas', label: t('nav.campaigns'), icon: Megaphone },
-    { to: '/calendario', label: t('nav.calendar'), icon: Calendar },
-    { to: '/reportes', label: t('nav.reports'), icon: BarChart3 },
-    { to: '/configuracion', label: t('nav.settings'), icon: SettingsIcon },
-  ];
 
   return (
     <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-neutral-200/80 bg-white/60 px-4 py-6 backdrop-blur-xl dark:border-neutral-800/80 dark:bg-surface-dark/60 lg:flex">
@@ -43,14 +24,12 @@ export default function Sidebar() {
       </div>
 
       <nav className="flex-1 space-y-1">
-        {NAV.map((item) => (
+        {NAV_ITEMS.map((item) => (
           <NavLink
             key={item.to}
             to={item.to}
             end={item.to === '/'}
-            className={({ isActive }) =>
-              cn('nav-item relative', isActive && 'nav-item-active')
-            }
+            className={({ isActive }) => cn('nav-item relative', isActive && 'nav-item-active')}
           >
             {({ isActive }) => (
               <>
@@ -62,7 +41,7 @@ export default function Sidebar() {
                   />
                 )}
                 <item.icon className="h-[18px] w-[18px]" />
-                <span>{item.label}</span>
+                <span>{t(item.labelKey)}</span>
               </>
             )}
           </NavLink>

@@ -33,21 +33,21 @@ export default function ConversionFunnel() {
   });
 
   return (
-    <Card delay={0.15} className="p-6">
-      <div className="mb-6 flex items-start justify-between">
+    <Card delay={0.15} className="p-4 sm:p-6">
+      <div className="mb-5 flex items-start justify-between gap-3 sm:mb-6">
         <div>
           <h3 className="text-sm font-semibold">{t('funnel.title')}</h3>
           <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
             {t('funnel.subtitle')}
           </p>
         </div>
-        <div className="flex items-center gap-1.5 rounded-lg bg-neutral-100 px-2 py-1 text-[10px] text-neutral-600 dark:bg-neutral-800/60 dark:text-neutral-400">
+        <div className="hidden items-center gap-1.5 rounded-lg bg-neutral-100 px-2 py-1 text-[10px] text-neutral-600 dark:bg-neutral-800/60 dark:text-neutral-400 sm:flex">
           <Info className="h-3 w-3" />
           {t('funnel.hover')}
         </div>
       </div>
 
-      <div className="flex items-stretch gap-6">
+      <div className="flex flex-col items-stretch gap-4 lg:flex-row lg:gap-6">
         {/* Funnel SVG */}
         <div className="relative flex-1">
           <svg
@@ -122,7 +122,7 @@ export default function ConversionFunnel() {
         </div>
 
         {/* Stages legend / drop-off */}
-        <div className="flex w-[220px] shrink-0 flex-col justify-between py-2">
+        <div className="grid w-full shrink-0 grid-cols-2 gap-3 sm:grid-cols-3 lg:flex lg:w-[220px] lg:flex-col lg:justify-between lg:py-2">
           {FUNNEL.map((stage, i) => {
             const drop = i === 0 ? 0 : ((FUNNEL[i - 1].value - stage.value) / FUNNEL[i - 1].value) * 100;
             const conv = i === 0 ? 100 : (stage.value / FUNNEL[i - 1].value) * 100;
@@ -164,7 +164,7 @@ export default function ConversionFunnel() {
       </div>
 
       {/* Bottom KPIs */}
-      <div className="mt-6 grid grid-cols-3 gap-3 border-t border-neutral-200/60 pt-5 dark:border-neutral-800/60">
+      <div className="mt-5 grid grid-cols-3 gap-3 border-t border-neutral-200/60 pt-4 dark:border-neutral-800/60 sm:mt-6 sm:pt-5">
         <FunnelKpi
           label={t('funnel.closeRate')}
           value={`${((FUNNEL[FUNNEL.length - 1].value / FUNNEL[0].value) * 100).toFixed(1)}%`}
